@@ -11,18 +11,16 @@ Profili i organizatës (`profile/README.md`) dhe workflow-t e përbashkët të p
 
 Kodi mbetet te organizata dhe Vercel-i nuk lexon GitHub-in: kështu projektet private të organizatës publikohen edhe me planin falas të Vercel-it.
 
-### Projekt i ri
+### Projekt i ri (gjithçka nga web-i)
 
 1. Te repo-ja: **Actions → New workflow → "Zogu Labs: Next.js CI dhe deploy në Vercel"**, ose kopjo [`workflow-templates/nextjs-vercel.yml`](workflow-templates/nextjs-vercel.yml) te `.github/workflows/ci.yml`.
-2. Te Vercel-i: krijo projektin (pa e lidhur me Git) dhe lidh databazën, Blob-in dhe domain-in.
-3. Te repo-ja, **Settings → Secrets and variables → Actions**:
-   - **Secrets:** `VERCEL_TOKEN` (nga vercel.com/account/tokens)
-   - **Variables:** `VERCEL_ORG_ID` dhe `VERCEL_PROJECT_ID` (te projekti në Vercel: **Settings → General**)
-
+2. Krijo një token te **vercel.com/account/tokens** dhe vendose te repo-ja: **Settings → Secrets and variables → Actions → New repository secret**, me emrin `VERCEL_TOKEN`. Është i vetmi cilësim.
    Me planin falas të GitHub-it, repo-t private nuk lexojnë të fshehtat e organizatës, ndaj tokeni vendoset te çdo repo.
-4. Hapat e build-it të projektit (p.sh. migrimet para `next build`) shkruhen te `vercel.json` i projektit, si `buildCommand`.
+3. Push-i i parë te `main` krijon projektin në Vercel, me emrin e repo-s.
+4. Te Vercel-i lidh databazën, Blob-in, variablat dhe domain-in, pastaj **Redeploy**.
+5. Hapat e build-it të projektit (p.sh. migrimet para `next build`) shkruhen te `vercel.json` i projektit, si `buildCommand`.
 
-Deri sa të vendosen variablat, CI-ja punon dhe deploy-i thjesht kapërcehet.
+Pa tokenin, CI-ja punon dhe deploy-i thjesht kapërcehet.
 
 ### Rrjedha
 
