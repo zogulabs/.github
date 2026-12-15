@@ -1,0 +1,7 @@
+{
+  "name": "Zogu Labs: Next.js CI dhe deploy në Vercel",
+  "description": "Lint, tipet dhe testet në çdo PR; deploy në Vercel pas çdo push-i te main.",
+  "iconName": "nextjs",
+  "categories": ["JavaScript", "TypeScript", "Deployment"],
+  "filePatterns": ["package.json$", "next.config.(ts|js|mjs)$"]
+}

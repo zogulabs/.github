@@ -1,0 +1,68 @@
+# Shared CI for Zogu Labs Next.js projects: install, lint, types, tests, (build).
+#
+# Call it from a project:
+#
+#   jobs:
+#     ci:
+#       uses: zogulabs/.github/.github/workflows/nextjs-ci.yml@main
+#
+# Steps whose npm script the project does not have (typecheck, test) are skipped.
+name: Next.js CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version.
+        type: string
+        default: "22"
+      working-directory:
+        description: Folder with package.json, if not the repository root.
+        type: string
+        default: "."
+      build:
+        description: Also run `npm run build` (needs no secrets to succeed).
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, tipet dhe testet
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+      - run: npm ci
+
+      - name: Which checks does this project have?
+        id: scripts
+        run: |
+          has() { node -e "process.exit(require('./package.json').scripts?.['$1'] ? 0 : 1)"; }
+          for s in lint typecheck test; do
+            if has "$s"; then echo "$s=true" >> "$GITHUB_OUTPUT"; else echo "$s=false" >> "$GITHUB_OUTPUT"; fi
+          done
+
+      - if: steps.scripts.outputs.lint == 'true'
+        run: npm run lint
+
+      - if: steps.scripts.outputs.typecheck == 'true'
+        run: npm run typecheck
+
+      - if: steps.scripts.outputs.test == 'true'
+        run: npm test
+
+      - if: inputs.build
+        run: npm run build

@@ -1,0 +1,26 @@
+name: CI dhe deploy
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: zogulabs/.github/.github/workflows/nextjs-ci.yml@main
+
+  # Runs only on main, after CI passes, once the Vercel project is connected
+  # (repository variables VERCEL_ORG_ID, VERCEL_PROJECT_ID and secret VERCEL_TOKEN).
+  deploy:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VERCEL_PROJECT_ID != ''
+    uses: zogulabs/.github/.github/workflows/vercel-deploy.yml@main
+    with:
+      vercel-org-id: ${{ vars.VERCEL_ORG_ID }}
+      vercel-project-id: ${{ vars.VERCEL_PROJECT_ID }}
+    secrets:
+      vercel-token: ${{ secrets.VERCEL_TOKEN }}
