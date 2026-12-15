@@ -21,6 +21,8 @@ Më shumë produkte janë në zhvillim.
 
 [zogulabs.com](https://zogulabs.com) · [info@zogulabs.com](mailto:info@zogulabs.com)
 
+[LinkedIn](https://www.linkedin.com/company/zogulabs/) · [Instagram](https://www.instagram.com/zogulabs/) · [Facebook](https://www.facebook.com/share/1EWB5Sbgeq/) · [Threads](https://www.threads.com/@zogulabs) · [YouTube](https://www.youtube.com/@zogulabs)
+
 ---
 
 *In English:* Zogu Labs builds software for businesses — SaaS products, custom apps and websites, and technical consulting. Based in Tirana, Albania, working with clients anywhere. Get in touch at [info@zogulabs.com](mailto:info@zogulabs.com).
